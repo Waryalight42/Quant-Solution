@@ -1,0 +1,26 @@
+name: Offline core checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PYTHONPATH: src
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Exercise the standard library profile
+        run: python3.12 -B -S -m unittest discover -s tests
+      - name: Reproduce an injected decision reversal
+        run: python3.12 -B -S -m quant_solution.applications.walkthrough
+      - name: Compare frozen regression counts
+        run: python3.12 -B -S -m quant_solution.research.quantbench --repeats 1

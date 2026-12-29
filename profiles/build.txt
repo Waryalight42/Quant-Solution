@@ -1,0 +1,2 @@
+# Backend used for reproducible local builds. No runtime installation.
+setuptools==84.2.1

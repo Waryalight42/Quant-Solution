@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quant-solution"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "Local research evidence review and reproducible numerical experiments"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY.yml"]
+
+[project.scripts]
+quant-solution = "quant_solution.interfaces.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["quant_solution", "quant_solution.*"]
+namespaces = false
+
+[project.optional-dependencies]
+rapid = ["rapidocr==3.8.1", "omegaconf==2.4.0", "onnxruntime==1.30.0", "opencv-python==4.13.0.92", "numpy==2.6.0", "Pillow==13.0.0"]
+math = ["sympy==1.14.0"]
+graph = ["networkx==3.7; python_full_version != '3.14.1'"]
+retrieval = ["numpy==2.6.0", "rank-bm25==0.2.2", "tantivy==0.27.0"]
+metrics = ["jiwer==4.0.0", "rapidfuzz==4.0.1"]
+matching = ["bib-dedupe==0.12.0", "pandas==2.3.3"]
+queries = ["search-query==0.15.0"]
+bibliography = ["bibtexparser==2.1.1", "rispy==0.10.0"]
+pdf = ["pypdf==7.4.2"]
+layout = ["pypdf==7.4.2", "pdfplumber==0.11.11", "Pillow==13.0.0"]
+ocr = ["pypdf==7.4.2", "pypdfium2==5.16.1", "tesserocr==2.13.0", "Pillow==13.0.0"]
+
+[dependency-groups]
+quality = ["reportlab==5.2.0", "ruff==0.17.8", "mypy==2.5.0", "hypothesis==6.179.0"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+ignore_missing_imports = true

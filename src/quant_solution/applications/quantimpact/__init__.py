@@ -1,0 +1,1 @@
+"""QuantImpact application extension point."""

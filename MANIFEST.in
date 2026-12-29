@@ -1,0 +1,8 @@
+include README.md CHANGELOG.md SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md
+include THIRD_PARTY.yml pyproject.toml uv.lock
+include profiles/build.txt profiles/rapid-v6.txt
+include docs/*.md docs/*.csv
+include examples/*.py
+include tests/test_*.py
+include tools/*.py
+global-exclude *.py[cod] *.sqlite* *.log
